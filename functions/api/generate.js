@@ -42,11 +42,11 @@ export async function onRequest(context) {
         const imgResponse = await fetch(imageUrl);
         const arrayBuffer = await imgResponse.arrayBuffer();
         const uint8Array = new Uint8Array(arrayBuffer);
-let binary = '';
-for (let i = 0; i < uint8Array.length; i++) {
-    binary += String.fromCharCode(uint8Array[i]);
-}
-const base64 = btoa(binary);
+        let binary = '';
+        for (let i = 0; i < uint8Array.length; i++) {
+            binary += String.fromCharCode(uint8Array[i]);
+        }
+        const base64 = btoa(binary);
         const contentType = imgResponse.headers.get('content-type') || 'image/png';
 
         return new Response(JSON.stringify({
